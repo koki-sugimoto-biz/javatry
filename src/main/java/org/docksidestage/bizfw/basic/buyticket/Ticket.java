@@ -33,8 +33,8 @@ public class Ticket {
     // #1on1: alreadyInの意味は？ (2026/11/25)
     // $使い切ったらtrue
     // でも今実装が1日でも入ったらtrueになっている
-    // TODO sugimoto ズレを直しましょう by jflute (2026/11/25)
-    private boolean alreadyIn;
+    // TODO done sugimoto ズレを直しましょう by jflute (2026/11/25)
+    // alreadyInを廃止し、残り日数で判定するisUsedUp()に統一。
 
     // ===================================================================================
     //                                                                         Constructor
@@ -44,10 +44,8 @@ public class Ticket {
     // $特別な意図があったっけ？
     // Boothでも使っているのであれば、OneDay用のコンストラクターで区別するためにやってるとかわかる。
     // でも、そうではないのでstep6のコードを極力変更させないためのコードなのかな？と。
-    // TODO sugimoto あっても良いので、step6互換のために残しているコンストラクター、ってコメントが欲しい by jflute (2026/11/25)
-    public Ticket(int displayPrice) {
-        this(TicketType.ONE_DAY, displayPrice, 1);
-    }
+    // TODO done sugimoto あっても良いので、step6互換のために残しているコンストラクター、ってコメントが欲しい by jflute (2026/11/25)
+    // step6互換のために残していたTicket(int displayPrice)は、step6で購入の戻り値を使うようにしたため廃止。
 
     public Ticket(TicketType ticketType, int displayPrice, int usableDays) {
         // #1on1: いいね、ticketTypeのnullチェック (2026/11/25)
@@ -79,7 +77,6 @@ public class Ticket {
             throw new IllegalStateException("Outside admission hours: time=" + entryTime);
         }
         --remainingDays;
-        alreadyIn = true;
     }
 
     // ===================================================================================
@@ -118,7 +115,4 @@ public class Ticket {
     // 別分野の話、定期点検。
     // リファクタリングとセキュリティはつながるところある。
     // (コードがきたないとセキュリティ危ないところがわかりにくい)
-    public boolean isAlreadyIn() {
-        return alreadyIn;
-    }
 }

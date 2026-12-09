@@ -59,32 +59,32 @@ public class TicketBooth {
      * @throws TicketShortMoneyException When the specified money is short for purchase.
      */
     public Ticket buyOneDayPassport(Integer handedMoney) {
-        buyPassport(handedMoney, ONE_DAY_PRICE);
+        doBuyPassport(handedMoney, ONE_DAY_PRICE);
         return new Ticket(TicketType.ONE_DAY, ONE_DAY_PRICE, 1);
     }
 
     public TicketBuyResult buyTwoDayPassport(Integer handedMoney) {
-        int change = buyPassport(handedMoney, TWO_DAY_PRICE);
+        int change = doBuyPassport(handedMoney, TWO_DAY_PRICE);
         Ticket ticket = new Ticket(TicketType.TWO_DAY, TWO_DAY_PRICE, 2);
         return new TicketBuyResult(ticket, change);
     }
 
     public TicketBuyResult buyFourDayPassport(Integer handedMoney) {
-        int change = buyPassport(handedMoney, FOUR_DAY_PRICE);
+        int change = doBuyPassport(handedMoney, FOUR_DAY_PRICE);
         Ticket ticket = new Ticket(TicketType.FOUR_DAY, FOUR_DAY_PRICE, 4);
         return new TicketBuyResult(ticket, change);
     }
 
     public TicketBuyResult buyNightOnlyTwoDayPassport(Integer handedMoney) {
-        int change = buyPassport(handedMoney, NIGHT_ONLY_TWO_DAY_PRICE);
+        int change = doBuyPassport(handedMoney, NIGHT_ONLY_TWO_DAY_PRICE);
         Ticket ticket = new Ticket(TicketType.NIGHT_ONLY_TWO_DAY, NIGHT_ONLY_TWO_DAY_PRICE, 2);
         return new TicketBuyResult(ticket, change);
     }
 
-    // TODO sugimoto publicのbuyとprivateのbuyを区別する小テクニック by jflute (2026/11/10)
+    // TODO done sugimoto publicのbuyとprivateのbuyを区別する小テクニック by jflute (2026/11/10)
     // 些細なことだけど、メソッド一覧で紛れて視認しにくくなる、かつ、会話上buyメソッドが曖昧になる。
     // e.g. doBuyPassport(), internalBuyPassport()
-    private int buyPassport(Integer handedMoney, int price) {
+    private int doBuyPassport(Integer handedMoney, int price) {
         if (quantity <= 0) {
             throw new TicketSoldOutException("Sold out");
         }

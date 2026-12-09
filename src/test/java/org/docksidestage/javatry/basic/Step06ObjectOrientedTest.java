@@ -132,10 +132,7 @@ public class Step06ObjectOrientedTest extends PlainTestCase {
         //
         // [buy one-day passport]
         //
-        // if step05 has been finished, you can use this code by jflute (2019/06/15)
-        //Ticket ticket = booth.buyOneDayPassport(10000);
-        booth.buyOneDayPassport(10000); // as temporary, remove if you finished step05
-        Ticket ticket = new Ticket(7400); // also here
+        Ticket ticket = booth.buyOneDayPassport(10000);
 
         // *buyOneDayPassport() has this process:
         //if (quantity <= 0) {
@@ -149,7 +146,7 @@ public class Step06ObjectOrientedTest extends PlainTestCase {
 
         // *ticket has these properties:
         //int displayPrice = oneDayPrice;
-        //boolean alreadyIn = false;
+        //int remainingDays = 1;
 
         // other processes here...
         // ...
@@ -161,10 +158,10 @@ public class Step06ObjectOrientedTest extends PlainTestCase {
         ticket.doInPark();
 
         // *doInPark() has this process:
-        //if (alreadyIn) {
-        //    throw new IllegalStateException("Already in park by this ticket: displayPrice=" + displayPrice);
+        //if (isUsedUp()) {
+        //    throw new IllegalStateException("Ticket is used up: displayedPrice=" + displayPrice);
         //}
-        //alreadyIn = true;
+        //--remainingDays;
 
         //
         // [final process]
@@ -173,7 +170,7 @@ public class Step06ObjectOrientedTest extends PlainTestCase {
     }
 
     private void saveBuyingHistory(TicketBooth booth, Ticket ticket) {
-        if (ticket.isAlreadyIn()) {
+        if (ticket.isUsedUp()) {
             // only logging here (normally e.g. DB insert)
             doShowTicketBooth(booth);
             doShowYourTicket(ticket);
@@ -185,7 +182,7 @@ public class Step06ObjectOrientedTest extends PlainTestCase {
     }
 
     private void doShowYourTicket(Ticket ticket) {
-        log("Your Ticket: displayPrice={}, alreadyIn={}", ticket.getDisplayPrice(), ticket.isAlreadyIn());
+        log("Your Ticket: displayPrice={}, usedUp={}", ticket.getDisplayPrice(), ticket.isUsedUp());
     }
 
     // write your memo here:

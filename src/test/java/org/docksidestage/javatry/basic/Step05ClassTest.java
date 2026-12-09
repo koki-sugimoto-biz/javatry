@@ -158,9 +158,9 @@ public class Step05ClassTest extends PlainTestCase {
         TicketBooth booth = new TicketBooth();
         Ticket oneDayPassport = booth.buyOneDayPassport(10000);
         log(oneDayPassport.getDisplayPrice()); // should be same as one-day price
-        log(oneDayPassport.isAlreadyIn()); // should be false
+        log(oneDayPassport.isUsedUp()); // should be false
         oneDayPassport.doInPark();
-        log(oneDayPassport.isAlreadyIn()); // should be true
+        log(oneDayPassport.isUsedUp()); // should be true
     }
 
     /**
@@ -179,7 +179,7 @@ public class Step05ClassTest extends PlainTestCase {
         assertEquals(6800, change);
         assertEquals(9, booth.getQuantity());
         assertEquals(Integer.valueOf(13200), booth.getSalesProceeds());
-        assertFalse(twoDayPassport.isAlreadyIn());
+        assertFalse(twoDayPassport.isUsedUp());
     }
 
     // done jflute 次回ここから (2026/11/10)
@@ -191,11 +191,10 @@ public class Step05ClassTest extends PlainTestCase {
         TicketBooth booth = new TicketBooth();
         Ticket twoDayPassport = booth.buyTwoDayPassport(14000).getTicket();
         assertEquals(2, twoDayPassport.getRemainingDays());
-        assertFalse(twoDayPassport.isAlreadyIn());
+        assertFalse(twoDayPassport.isUsedUp());
         twoDayPassport.doInPark();
         log(twoDayPassport.getRemainingDays()); // your answer? => 1
         assertEquals(1, twoDayPassport.getRemainingDays());
-        assertTrue(twoDayPassport.isAlreadyIn());
         assertFalse(twoDayPassport.isUsedUp());
         twoDayPassport.doInPark();
         log(twoDayPassport.getRemainingDays()); // your answer? => 0
@@ -271,7 +270,7 @@ public class Step05ClassTest extends PlainTestCase {
         assertEquals(9, booth.getQuantity());
         assertException(IllegalStateException.class, () -> nightOnlyTwoDayPassport.doInPark(LocalTime.of(18, 0).minusNanos(1)));
         assertEquals(2, nightOnlyTwoDayPassport.getRemainingDays());
-        assertFalse(nightOnlyTwoDayPassport.isAlreadyIn());
+        assertFalse(nightOnlyTwoDayPassport.isUsedUp());
         nightOnlyTwoDayPassport.doInPark(LocalTime.of(18, 0));
         log(nightOnlyTwoDayPassport.getRemainingDays()); // your answer? => 1
         assertEquals(1, nightOnlyTwoDayPassport.getRemainingDays());
