@@ -33,7 +33,7 @@ public class Ticket {
     // #1on1: alreadyInの意味は？ (2026/11/25)
     // $使い切ったらtrue
     // でも今実装が1日でも入ったらtrueになっている
-    // TODO done sugimoto ズレを直しましょう by jflute (2026/11/25)
+    // done sugimoto ズレを直しましょう by jflute (2026/11/25)
     // alreadyInを廃止し、残り日数で判定するisUsedUp()に統一。
 
     // ===================================================================================
@@ -44,7 +44,7 @@ public class Ticket {
     // $特別な意図があったっけ？
     // Boothでも使っているのであれば、OneDay用のコンストラクターで区別するためにやってるとかわかる。
     // でも、そうではないのでstep6のコードを極力変更させないためのコードなのかな？と。
-    // TODO done sugimoto あっても良いので、step6互換のために残しているコンストラクター、ってコメントが欲しい by jflute (2026/11/25)
+    // done sugimoto あっても良いので、step6互換のために残しているコンストラクター、ってコメントが欲しい by jflute (2026/11/25)
     // step6互換のために残していたTicket(int displayPrice)は、step6で購入の戻り値を使うようにしたため廃止。
 
     public Ticket(TicketType ticketType, int displayPrice, int usableDays) {
@@ -64,15 +64,47 @@ public class Ticket {
     // ===================================================================================
     //                                                                             In Park
     //                                                                             =======
+    // #1on1: 二つのdoInPark()の使い分けは？昼用？夜用？ (2026/12/09)
+    // $こういう感じ:
+    // o doInPark(): 昼用
+    // o doInPark(entryTime): 夜用
+    // $ふんわり夜用に必要だよなぁと...
+    // なぜ夜用にdoInPark(entryTime)が必要なのか？doInPark()でも夜チケットでも動作するような？
+    // $夜は特別な感覚
+    // UnitTestのためでは？ → doInPark()だとUnitTest実行時間に結果が依存してしまう
+    // $それもある
+    // UnitTestではなくメインの呼び出し元で言うと、昼でも夜でもdoInPark()で問題なく動く。
+    // なので、doInPark(entryTime) は UnitTest用なのかな？とも思えてしまう。
+    // メインの呼び出し元は、呼び分ける必要があるのか？ないのか？そこが明確でない。
+    // 呼び出し元の実装がブレるのは良くないので、コメントでもいいのでハッキリさせたいところ。
+    // TODO sugimoto 使い分けを明確にしましょう。(せめてコメント表現だけでも) by jflute (2026/12/09)
+    // 下の修行がクリアできたらこのとぅどぅも要らなくなるけど...
+    // 階段の途中のままは不安定で良くないので、いったん踊り場には立っておきたい。
     public void doInPark() {
         doInPark(LocalTime.now());
     }
 
+    // TODO sugimoto 修行++: 夜用だとして、現在日時(now())を呼び出し元に入れてもらう想定ですが... by jflute (2026/12/09)
+    // UnitTestは置いておいて、メインの呼び出し元で言うと、now()以外を入れられたらおかしくなっちゃう。
+    // なので、せめてコメントで「絶対に now() 入れてね」って書いておきたいところ。
+    // (絶対にこれを入れて欲しいという制限の強い特殊な引数)
+    // 一方で、呼び出し元が指定した現在日時を使って夜入れるかチェックするってちょっと弱いような。
+    // なのでなので、やはり現在日時は、メソッド内(受付側)で取得して判定したいところ。
+    // ただそうすると、UnitTestが都合悪くなる。不安定なテスト結果になってしまう。
+    // それをどうにか解決してうまくやりたいところ。
     public void doInPark(LocalTime entryTime) {
         Objects.requireNonNull(entryTime, "entryTime");
         if (isUsedUp()) {
             throw new IllegalStateException("Ticket is used up: displayedPrice=" + displayPrice);
         }
+        // TODO sugimoto 他のnightが追加されるたびにifの条件を追加するのが大変なので... by jflute (2026/12/09)
+        // もうちょいスマートにできないか？
+        // 追加のときに少なくともこのif文は手を入れなくてもいいようにしたい。
+        // どこかはいじらないといけないわけですが、ごちゃごちゃした中をいじらないようにしたい。
+        // TODO sugimoto Nightの基準が18時ってところですが、変更するときにもうちょいわかりやすい場所に by jflute (2026/12/09)
+        // 今だと、ごちゃごちゃしたifの中なので、18時を見つけづらい。$せめて定数？ → yes、そういうイメージ。
+        // 単にローカル変数に出すだけでも改善はする。(気軽な小テクニックとして)
+        // 定数にしたらよりハッキリ。でもどこの定数にする？ってのは選択肢あり。
         if (ticketType == TicketType.NIGHT_ONLY_TWO_DAY && entryTime.isBefore(LocalTime.of(18, 0))) {
             throw new IllegalStateException("Outside admission hours: time=" + entryTime);
         }

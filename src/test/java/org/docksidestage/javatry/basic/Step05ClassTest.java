@@ -283,6 +283,7 @@ public class Step05ClassTest extends PlainTestCase {
         assertEquals(0, nightOnlyTwoDayPassport.getRemainingDays());
     }
 
+    // TODO jflute 次回1on1ここから (2026/12/09)
     // ===================================================================================
     //                                                                         Bonus Stage
     //                                                                         ===========

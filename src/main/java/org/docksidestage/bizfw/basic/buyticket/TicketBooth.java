@@ -15,6 +15,8 @@
  */
 package org.docksidestage.bizfw.basic.buyticket;
 
+// TODO sugimoto javadoc, authorの追加を全体的に見直してください by jflute (2026/12/09)
+// (既存クラスだったら、authorを追加する: javatryルールとして)
 /**
  * @author jflute
  */
@@ -52,6 +54,8 @@ public class TicketBooth {
     // * @throws TicketSoldOutException ブース内のチケットが売り切れだったら
     // * @throws TicketShortMoneyException 買うのに金額が足りなかったら
     // */
+    // TODO sugimoto javadoc, 戻り値が追加されたので @return を追加しておいてください by jflute (2026/12/09)
+    // 既存のjavadocだけど、残しておくのであれば正しい状態に維持しておきたい。
     /**
      * Buy one-day passport, method for park guest.
      * @param handedMoney The money (amount) handed over from park guest. (NotNull, NotMinus)
@@ -59,9 +63,39 @@ public class TicketBooth {
      * @throws TicketShortMoneyException When the specified money is short for purchase.
      */
     public Ticket buyOneDayPassport(Integer handedMoney) {
+        // TODO sugimoto 修行++: チケットの種類が増えたときの手間をもう少し減らしたい by jflute (2026/12/09)
+        // 今: PRICEの定義追加、TicketTypeの要素追加、Boothのメソッド追加でコピペ修正
+        //  → 修正箇所が3箇所ある
+        // 理想: 2箇所にしたい (1箇所どこか減らせれば) (Boothのメソッド追加は減らせない)
+        //
+        // 補足: 価格自体、チケットの種類自体の追加はどこかでは絶対必要なのでそれがなくなるわけじゃない。
+        // ただ、追加箇所が飛び飛びなのをどうにかしたい。
+        // あと、buyメソッドの中で、one (チケットの種類) に関する記述が減るようにしたい
+        // (今: 3つのチケットの種類依存のデータを指定しているが、1つにできる: oneという言葉一回しか出てこない)
+        // (コピペ修正の安全性も配慮して)
         doBuyPassport(handedMoney, ONE_DAY_PRICE);
         return new Ticket(TicketType.ONE_DAY, ONE_DAY_PRICE, 1);
     }
+
+    // #1on1: コピペの内訳 (コピペは悪なのか？) (2026/12/09)
+    // A. ロジックをコピーして、冗長にさせてしまうコピペは良くない。
+    // B. 雛形として既存コードをコピーして新しいものを作るためのコピペはやらざるを得ない!?
+    //    (事務作業効率のためのコピペ)
+    // ただし、AとBの線引が曖昧になりがち。
+    // Bだとしても、枠組みとか流れのロジックをコピーしている可能性もある。
+    // なので、気をつけながらコピペはしないといけない。
+    //
+    // なんにせよ、コピペをしないで生きていくのは難しい...
+    // ただ、コピペミスを起こすと本末転倒。
+    // 事務作業効率のためにコピペをしているのにミスを起こしたら、
+    // だったら0から手打ちした方がトータルでは早かったみたいな状況に。
+    // コピペミスというは限りなく少ない確率にとどめたい。
+    // $コピペされる側の努力としては修正箇所を減らすような努力をしておく
+    // 一方で、コピペする側の努力...
+    // $がんばるしかない
+    // どうがんばるか？
+    // 色々あるけど...
+    // 一つの基本としてエディターの機能をしっかり使いこなす。
 
     public TicketBuyResult buyTwoDayPassport(Integer handedMoney) {
         int change = doBuyPassport(handedMoney, TWO_DAY_PRICE);
@@ -81,7 +115,7 @@ public class TicketBooth {
         return new TicketBuyResult(ticket, change);
     }
 
-    // TODO done sugimoto publicのbuyとprivateのbuyを区別する小テクニック by jflute (2026/11/10)
+    // done sugimoto publicのbuyとprivateのbuyを区別する小テクニック by jflute (2026/11/10)
     // 些細なことだけど、メソッド一覧で紛れて視認しにくくなる、かつ、会話上buyメソッドが曖昧になる。
     // e.g. doBuyPassport(), internalBuyPassport()
     private int doBuyPassport(Integer handedMoney, int price) {
