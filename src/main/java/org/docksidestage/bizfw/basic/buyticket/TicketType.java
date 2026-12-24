@@ -15,6 +15,19 @@
  */
 package org.docksidestage.bizfw.basic.buyticket;
 
+/**
+ * @author sugimoto
+ */
 public enum TicketType {
-    ONE_DAY, TWO_DAY, FOUR_DAY, NIGHT_ONLY_TWO_DAY
+    ONE_DAY(false), TWO_DAY(false), FOUR_DAY(false), NIGHT_ONLY_TWO_DAY(true);
+
+    private final boolean nightOnly;
+
+    private TicketType(boolean nightOnly) {
+        this.nightOnly = nightOnly;
+    }
+
+    public boolean isNightOnly() {
+        return nightOnly;
+    }
 }

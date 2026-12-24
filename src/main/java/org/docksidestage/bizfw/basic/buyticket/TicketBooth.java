@@ -15,10 +15,11 @@
  */
 package org.docksidestage.bizfw.basic.buyticket;
 
-// TODO sugimoto javadoc, authorの追加を全体的に見直してください by jflute (2026/12/09)
+// TODO done sugimoto javadoc, authorの追加を全体的に見直してください by jflute (2026/12/09)
 // (既存クラスだったら、authorを追加する: javatryルールとして)
 /**
  * @author jflute
+ * @author sugimoto
  */
 public class TicketBooth {
 
@@ -54,11 +55,12 @@ public class TicketBooth {
     // * @throws TicketSoldOutException ブース内のチケットが売り切れだったら
     // * @throws TicketShortMoneyException 買うのに金額が足りなかったら
     // */
-    // TODO sugimoto javadoc, 戻り値が追加されたので @return を追加しておいてください by jflute (2026/12/09)
+    // TODO done sugimoto javadoc, 戻り値が追加されたので @return を追加しておいてください by jflute (2026/12/09)
     // 既存のjavadocだけど、残しておくのであれば正しい状態に維持しておきたい。
     /**
      * Buy one-day passport, method for park guest.
      * @param handedMoney The money (amount) handed over from park guest. (NotNull, NotMinus)
+     * @return The one-day passport bought by park guest. (NotNull)
      * @throws TicketSoldOutException When ticket in booth is sold out.
      * @throws TicketShortMoneyException When the specified money is short for purchase.
      */

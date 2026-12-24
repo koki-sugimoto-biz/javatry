@@ -1,5 +1,8 @@
 package org.docksidestage.bizfw.basic.buyticket;
 
+/**
+ * @author sugimoto
+ */
 public class TicketBuyResult {
     private final Ticket ticket;
     private final int change;

@@ -20,6 +20,7 @@ import java.util.Objects;
 
 /**
  * @author jflute
+ * @author sugimoto
  */
 public class Ticket {
 
@@ -35,6 +36,7 @@ public class Ticket {
     // でも今実装が1日でも入ったらtrueになっている
     // done sugimoto ズレを直しましょう by jflute (2026/11/25)
     // alreadyInを廃止し、残り日数で判定するisUsedUp()に統一。
+    private static final LocalTime NIGHT_START_TIME = LocalTime.of(18, 0);
 
     // ===================================================================================
     //                                                                         Constructor
@@ -77,9 +79,11 @@ public class Ticket {
     // なので、doInPark(entryTime) は UnitTest用なのかな？とも思えてしまう。
     // メインの呼び出し元は、呼び分ける必要があるのか？ないのか？そこが明確でない。
     // 呼び出し元の実装がブレるのは良くないので、コメントでもいいのでハッキリさせたいところ。
-    // TODO sugimoto 使い分けを明確にしましょう。(せめてコメント表現だけでも) by jflute (2026/12/09)
+    // TODO done sugimoto 使い分けを明確にしましょう。(せめてコメント表現だけでも) by jflute (2026/12/09)
     // 下の修行がクリアできたらこのとぅどぅも要らなくなるけど...
     // 階段の途中のままは不安定で良くないので、いったん踊り場には立っておきたい。
+
+    // 実際に入場する時用
     public void doInPark() {
         doInPark(LocalTime.now());
     }
@@ -92,20 +96,22 @@ public class Ticket {
     // なのでなので、やはり現在日時は、メソッド内(受付側)で取得して判定したいところ。
     // ただそうすると、UnitTestが都合悪くなる。不安定なテスト結果になってしまう。
     // それをどうにか解決してうまくやりたいところ。
+
+    // UnitTest用
     public void doInPark(LocalTime entryTime) {
         Objects.requireNonNull(entryTime, "entryTime");
         if (isUsedUp()) {
             throw new IllegalStateException("Ticket is used up: displayedPrice=" + displayPrice);
         }
-        // TODO sugimoto 他のnightが追加されるたびにifの条件を追加するのが大変なので... by jflute (2026/12/09)
+        // TODO done sugimoto 他のnightが追加されるたびにifの条件を追加するのが大変なので... by jflute (2026/12/09)
         // もうちょいスマートにできないか？
         // 追加のときに少なくともこのif文は手を入れなくてもいいようにしたい。
         // どこかはいじらないといけないわけですが、ごちゃごちゃした中をいじらないようにしたい。
-        // TODO sugimoto Nightの基準が18時ってところですが、変更するときにもうちょいわかりやすい場所に by jflute (2026/12/09)
+        // TODO done sugimoto Nightの基準が18時ってところですが、変更するときにもうちょいわかりやすい場所に by jflute (2026/12/09)
         // 今だと、ごちゃごちゃしたifの中なので、18時を見つけづらい。$せめて定数？ → yes、そういうイメージ。
         // 単にローカル変数に出すだけでも改善はする。(気軽な小テクニックとして)
         // 定数にしたらよりハッキリ。でもどこの定数にする？ってのは選択肢あり。
-        if (ticketType == TicketType.NIGHT_ONLY_TWO_DAY && entryTime.isBefore(LocalTime.of(18, 0))) {
+        if (ticketType.isNightOnly() && entryTime.isBefore(NIGHT_START_TIME)) {
             throw new IllegalStateException("Outside admission hours: time=" + entryTime);
         }
         --remainingDays;
