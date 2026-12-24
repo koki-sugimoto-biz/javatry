@@ -28,6 +28,10 @@ public class Ticket {
     //                                                                           Attribute
     //                                                                           =========
     // #1on1: いいね、remainingDaysの名前、わかりやすい (入った日数ではないことが明示的) (2026/11/25)
+    // TODO sugimoto インスタンス変数の並び順、Constructorの定義順と合わせたい。 by jflute (2026/12/24)
+    // 同時に、finalなものと状態を示すもの、使い方がぜんぜん違うので、そこで分けたい。
+    // インスタンス変数は、オブジェクトを理解する上で重要人物なので定義の体裁をしっかり整えておきたい。
+    // (DBFluteのLikeSearchOptionの例、タグコメントのちょい紹介)
     private final TicketType ticketType;
     private int remainingDays;
     private final int displayPrice; // written on ticket, park guest can watch this
@@ -36,6 +40,8 @@ public class Ticket {
     // でも今実装が1日でも入ったらtrueになっている
     // done sugimoto ズレを直しましょう by jflute (2026/11/25)
     // alreadyInを廃止し、残り日数で判定するisUsedUp()に統一。
+
+    // TODO sugimoto 定数の定義位置、Javaの慣習で、インスタンス変数よりも上 by jflute (2026/12/24)
     private static final LocalTime NIGHT_START_TIME = LocalTime.of(18, 0);
 
     // ===================================================================================
@@ -79,7 +85,7 @@ public class Ticket {
     // なので、doInPark(entryTime) は UnitTest用なのかな？とも思えてしまう。
     // メインの呼び出し元は、呼び分ける必要があるのか？ないのか？そこが明確でない。
     // 呼び出し元の実装がブレるのは良くないので、コメントでもいいのでハッキリさせたいところ。
-    // TODO done sugimoto 使い分けを明確にしましょう。(せめてコメント表現だけでも) by jflute (2026/12/09)
+    //  done sugimoto 使い分けを明確にしましょう。(せめてコメント表現だけでも) by jflute (2026/12/09)
     // 下の修行がクリアできたらこのとぅどぅも要らなくなるけど...
     // 階段の途中のままは不安定で良くないので、いったん踊り場には立っておきたい。
 
@@ -97,17 +103,21 @@ public class Ticket {
     // ただそうすると、UnitTestが都合悪くなる。不安定なテスト結果になってしまう。
     // それをどうにか解決してうまくやりたいところ。
 
+    // #1on1: UnitTest用のメソッドを、main用のメソッドが呼び出しているのが若干不安なので... (2026/12/24)
+    // (UnitTest用だから、UnitTest用の処理を間違えて追加されちゃうとかみたいな勘違い)
+    // 実処理をprivateメソッドにして、互いのdoInPark()から呼び出すみたいな構造もアリ。
+
     // UnitTest用
     public void doInPark(LocalTime entryTime) {
         Objects.requireNonNull(entryTime, "entryTime");
         if (isUsedUp()) {
             throw new IllegalStateException("Ticket is used up: displayedPrice=" + displayPrice);
         }
-        // TODO done sugimoto 他のnightが追加されるたびにifの条件を追加するのが大変なので... by jflute (2026/12/09)
+        // done sugimoto 他のnightが追加されるたびにifの条件を追加するのが大変なので... by jflute (2026/12/09)
         // もうちょいスマートにできないか？
         // 追加のときに少なくともこのif文は手を入れなくてもいいようにしたい。
         // どこかはいじらないといけないわけですが、ごちゃごちゃした中をいじらないようにしたい。
-        // TODO done sugimoto Nightの基準が18時ってところですが、変更するときにもうちょいわかりやすい場所に by jflute (2026/12/09)
+        // done sugimoto Nightの基準が18時ってところですが、変更するときにもうちょいわかりやすい場所に by jflute (2026/12/09)
         // 今だと、ごちゃごちゃしたifの中なので、18時を見つけづらい。$せめて定数？ → yes、そういうイメージ。
         // 単にローカル変数に出すだけでも改善はする。(気軽な小テクニックとして)
         // 定数にしたらよりハッキリ。でもどこの定数にする？ってのは選択肢あり。

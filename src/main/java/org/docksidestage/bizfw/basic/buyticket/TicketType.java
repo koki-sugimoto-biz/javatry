@@ -15,6 +15,33 @@
  */
 package org.docksidestage.bizfw.basic.buyticket;
 
+// #1on1: enumとは？ (2026/12/24)
+// 実はクラス。
+// enumは2005年くらいから。Javaは1995年から。
+/*
+public class TradTicketType {
+    public static final TradTicketType ONE_DAY = new TradTicketType(false, ...);
+    public static final TradTicketType TWO_DAY = new TradTicketType(false, ...);
+    ...
+    private TradTicketType() { // 他の人が勝手にインスタンスを作れないようにする
+    }
+}
+
+if (ticket.getTicketType() == TradTicketType.ONE_DAY) { // "==" はインスタンスの同一性(アドレス)
+    ...
+}
+
+// 新しくインスタンスを作ったら判定が破綻してしまうので、作れないように工夫する必要がある
+if (new TradTicketType(false, ...) == TradTicketType.ONE_DAY) { // これはできない
+}
+ */
+// なので、enumは「インスタンス限定型クラス」みたいなもの。
+// でもって、enumは「enum的クラス」を文法として簡単に書けるようにしたもの。
+// ということで、やっぱりenumはクラス。であり、オブジェクト。
+// なのでなので、チケット種別という概念が持つデータを定義しても何も問題ない。
+//
+// 他の言語のenumとかは、表現方法や扱いがちょっと違うかもだけど、
+// Javaのenumをベースに比較してみると、理解しやすくなるかも。
 /**
  * @author sugimoto
  */

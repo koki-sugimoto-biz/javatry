@@ -15,8 +15,21 @@
  */
 package org.docksidestage.bizfw.basic.buyticket;
 
-// TODO done sugimoto javadoc, authorの追加を全体的に見直してください by jflute (2026/12/09)
+// done sugimoto javadoc, authorの追加を全体的に見直してください by jflute (2026/12/09)
 // (既存クラスだったら、authorを追加する: javatryルールとして)
+
+// #1on1: $リリースフロー、リリース準備いっぱい、どこから確認 (2026/12/24)
+// 業務的な影響、システム的な影響、連動する影響。。。
+//
+// 影響のカテゴライズ。
+// o 業務だけの影響
+// o システムだけの影響
+// o 両方連動する影響 // ここも大変
+//
+// 全体像を把握してるかしてないか。
+// 普段からどことどう連携しているのか？は把握しておきたい。
+// それがわかると、自分のシステムの役割を理解しやすい。
+// いったん1時間でもいいから立ち止まって全体像を把握する。
 /**
  * @author jflute
  * @author sugimoto
@@ -55,7 +68,7 @@ public class TicketBooth {
     // * @throws TicketSoldOutException ブース内のチケットが売り切れだったら
     // * @throws TicketShortMoneyException 買うのに金額が足りなかったら
     // */
-    // TODO done sugimoto javadoc, 戻り値が追加されたので @return を追加しておいてください by jflute (2026/12/09)
+    // done sugimoto javadoc, 戻り値が追加されたので @return を追加しておいてください by jflute (2026/12/09)
     // 既存のjavadocだけど、残しておくのであれば正しい状態に維持しておきたい。
     /**
      * Buy one-day passport, method for park guest.
